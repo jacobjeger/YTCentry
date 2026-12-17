@@ -30,7 +30,10 @@ export type AuditAction =
   | "door.add"
   | "door.remove"
   | "door.update"
-  | "tempPin.extend";
+  | "tempPin.extend"
+  | "mcpToken.create"
+  | "mcpToken.revoke"
+  | "mcp.addPerson";
 
 export async function audit(opts: {
   actorId?: string | null;

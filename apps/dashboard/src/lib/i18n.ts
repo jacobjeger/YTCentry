@@ -34,6 +34,7 @@ export interface Dict {
     menu: string;
     language: string;
     logs: string;
+    mcp: string;
   };
   portal: {
     /** Login-page messages for a failed portal hand-off, by code. */
@@ -464,6 +465,32 @@ export interface Dict {
     locked: string;
     added: string; // "{name}"
   };
+  mcp: {
+    title: string;
+    subtitle: string;
+    name: string;
+    namePh: string;
+    perms: string;
+    permView: string;
+    permEnroll: string;
+    doors: string;
+    allDoors: string;
+    create: string;
+    creating: string;
+    createTitle: string;
+    tokenOnce: string;
+    copy: string;
+    copied: string;
+    lastUsed: string;
+    never: string;
+    created: string;
+    revoke: string;
+    revoked: string;
+    active: string;
+    none: string;
+    noDoors: string;
+    endpoint: string;
+  };
   common: {
     comingSoon: string;
     error: string;
@@ -489,6 +516,7 @@ const en: Dict = {
     menu: "Menu",
     language: "Language",
     logs: "Activity Log",
+    mcp: "MCP tokens",
   },
   temp: {
     filterDoor: "Filter by door",
@@ -940,6 +968,32 @@ const en: Dict = {
     locked: "That door is locked after repeated failed logins. Wait a few minutes, then try again.",
     added: "Added {name}.",
   },
+  mcp: {
+    title: "MCP tokens",
+    subtitle: "Tokens that let an assistant (such as the WhatsApp bot) see the doors and add people to them. Each token can only do what you tick here.",
+    name: "Name",
+    namePh: "e.g. WhatsApp bot",
+    perms: "Can",
+    permView: "See doors and people",
+    permEnroll: "Add people",
+    doors: "Doors",
+    allDoors: "All doors, including ones added later",
+    create: "Create token",
+    creating: "Creating…",
+    createTitle: "New token",
+    tokenOnce: "Copy this token now. It won't be shown again.",
+    copy: "Copy",
+    copied: "Copied",
+    lastUsed: "Last used",
+    never: "Never",
+    created: "Created",
+    revoke: "Revoke",
+    revoked: "Revoked",
+    active: "Active",
+    none: "No tokens yet.",
+    noDoors: "Pick at least one door, or all doors.",
+    endpoint: "MCP server address",
+  },
   common: {
     comingSoon: "Coming soon.",
     error: "Something went wrong. Please try again.",
@@ -965,6 +1019,7 @@ const he: Dict = {
     menu: "תפריט",
     language: "שפה",
     logs: "יומן פעילות",
+    mcp: "אסימוני MCP",
   },
   temp: {
     filterDoor: "סינון לפי דלת",
@@ -1409,6 +1464,32 @@ const he: Dict = {
     badPassword: "הדלת ענתה אך דחתה את שם המשתמש והסיסמה. סיסמת הניהול מוגדרת על הדלת עצמה ויכולה להיות שונה מדלתות אחרות.",
     locked: "הדלת ננעלה לאחר ניסיונות התחברות כושלים. המתינו כמה דקות ונסו שוב.",
     added: "{name} נוספה.",
+  },
+  mcp: {
+    title: "אסימוני MCP",
+    subtitle: "אסימונים שמאפשרים לעוזר (למשל הבוט בווטסאפ) לראות את הדלתות ולהוסיף אליהן אנשים. כל אסימון יכול לעשות רק מה שמסומן כאן.",
+    name: "שם",
+    namePh: "למשל: בוט ווטסאפ",
+    perms: "הרשאות",
+    permView: "צפייה בדלתות ובאנשים",
+    permEnroll: "הוספת אנשים",
+    doors: "דלתות",
+    allDoors: "כל הדלתות, כולל דלתות שיתווספו בהמשך",
+    create: "יצירת אסימון",
+    creating: "יוצר…",
+    createTitle: "אסימון חדש",
+    tokenOnce: "העתיקו את האסימון עכשיו. הוא לא יוצג שוב.",
+    copy: "העתקה",
+    copied: "הועתק",
+    lastUsed: "שימוש אחרון",
+    never: "אף פעם",
+    created: "נוצר",
+    revoke: "ביטול",
+    revoked: "בוטל",
+    active: "פעיל",
+    none: "אין עדיין אסימונים.",
+    noDoors: "יש לבחור לפחות דלת אחת, או את כל הדלתות.",
+    endpoint: "כתובת שרת ה-MCP",
   },
   common: {
     comingSoon: "בקרוב.",

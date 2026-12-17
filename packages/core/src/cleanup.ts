@@ -29,3 +29,21 @@ export async function cleanupExpiredDoorSubmissions(days = 7): Promise<number> {
   await prisma.photoSubmission.deleteMany({ where: { id: { in: old.map((s) => s.id) } } });
   return old.length;
 }
+
+/**
+ * Photos staged through POST /api/mcp/photo are deleted as soon as add_person
+ * uses them. One that was never used (the chat moved on, the bot gave up) is
+ * still a face in storage, so drop it after `hours`.
+ */
+export async function cleanupStagedMcpPhotos(hours = 24): Promise<number> {
+  const cutoff = new Date(Date.now() - hours * 3600000);
+  const old = await prisma.mcpPhoto.findMany({
+    where: { createdAt: { lt: cutoff } },
+    select: { id: true, key: true },
+  });
+  for (const p of old) await deletePhoto(p.key).catch(() => {});
+  if (old.length) {
+    await prisma.mcpPhoto.deleteMany({ where: { id: { in: old.map((p) => p.id) } } });
+  }
+  return old.length;
+}

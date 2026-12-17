@@ -43,6 +43,7 @@ export default function AppShell({
     { href: "/admin/schedules", label: t.nav.schedules, adminOnly: true },
     { href: "/admin/staff", label: t.nav.staff, adminOnly: true },
     { href: "/admin/settings", label: t.nav.settings, adminOnly: true },
+    { href: "/admin/mcp-tokens", label: t.nav.mcp, adminOnly: true },
   ].filter((n) => (n.adminOnly ? isAdmin : !n.perm || has(n.perm)));
 
   const isActive = (href: string) =>

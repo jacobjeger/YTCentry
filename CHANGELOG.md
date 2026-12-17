@@ -13,6 +13,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- **MCP server for assistants** (`/api/mcp`): an assistant such as Claude can
+  list the doors, check whether each door is online, look up who is already
+  enrolled, and add a person (name, photo, doors). Offline doors queue the
+  person exactly like Add Person does. Photos can be uploaded first to
+  `/api/mcp/photo` and passed by id. Unused photos are deleted after a day.
+- **Admin → MCP tokens** page: create a token for an assistant, choose whether
+  it can add people or only look, and which doors; the token is shown once and
+  can be revoked. Additions made through a token are in the Activity Log under
+  the admin who created it.
+
 - **"Add a face" page** (`/add-face`, in the menu after Add Person): just a
   name and a photo, and the person is added to the front door. Same permission
   as Add Person; if the door is offline they're saved and sent once it's back.

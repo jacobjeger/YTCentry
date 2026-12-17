@@ -13,6 +13,7 @@ import {
   claimJobs,
   completeJob,
   cleanupExpiredDoorSubmissions,
+  cleanupStagedMcpPhotos,
   expireTempPins,
   activateDueTempPins,
   getActiveDevices,
@@ -107,6 +108,8 @@ async function cleanupLoop() {
     try {
       const n = await cleanupExpiredDoorSubmissions(7);
       if (n) console.log(`[cleanup] expired ${n} old door submission(s)`);
+      const staged = await cleanupStagedMcpPhotos(24);
+      if (staged) console.log(`[cleanup] deleted ${staged} unused MCP photo(s)`);
     } catch (e) {
       console.error("[cleanup error]", e);
     }

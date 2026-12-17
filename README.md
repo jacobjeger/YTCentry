@@ -213,6 +213,35 @@ npx tsx scripts/make-test-token.ts sign /tmp/pk/private.pem --perms view,enroll 
 
 ---
 
+## MCP server (assistants, the WhatsApp bot)
+
+`POST /api/mcp` is a small, stateless MCP server (Streamable HTTP, JSON
+replies), hand-rolled in `apps/dashboard/src/app/api/mcp/route.ts`. It
+authenticates with an MCP token (`Authorization: Bearer ytc_mcp_…`) that an
+admin creates in **Admin → MCP tokens**. A token has `view` and optionally
+`enroll`, and either all doors or a list of door keys. It never acts as an
+admin. Only the token's SHA-256 is stored (`McpToken`), and actions are
+attributed to the admin who created it (`lib/mcpAuth.ts`).
+
+| Tool | Perm | What it does |
+|---|---|---|
+| `list_doors` | view | doors in the token's scope (no door contact) |
+| `health` | view | live login probe of each door + people waiting to sync |
+| `search_people` | view | enrolled people whose name contains a query |
+| `add_person` | enroll | `enrollPerson()` on the chosen doors; per door: added / queued / failed |
+
+Photos: `POST /api/mcp/photo` (multipart `photo`, or raw `image/*` body) stages
+an image and returns `photo_id`, which `add_person` takes, so a client never has
+to put megabytes of base64 into a tool call. A staged photo is deleted when used,
+or by the worker's hourly cleanup after 24 h (`McpPhoto`).
+
+Connect Claude Code:
+
+```bash
+claude mcp add --transport http ytc https://access.ytchaim.com/api/mcp \
+  --header "Authorization: Bearer ytc_mcp_…"
+```
+
 ## Known follow-ups
 
 - **Groups & Schedules management UI** — assignment works (a person's

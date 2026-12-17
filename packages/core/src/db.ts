@@ -32,4 +32,6 @@ export type {
   SubmissionStatus,
   PushAction,
   PushStatus,
+  McpToken,
+  McpPhoto,
 } from "@prisma/client";

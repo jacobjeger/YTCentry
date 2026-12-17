@@ -8,9 +8,9 @@
  *    (lib/session, lib/access) inside pages, Server Actions and route handlers.
  *
  * Public without a session: /login, /portal-sso, /portal-manifest.json.
- * The agent queue API (/api/agent/*) and the phone-app API (/api/mobile/*)
- * authenticate with a bearer token, so the cookie gate skips them (they still
- * get the framing header).
+ * The agent queue API (/api/agent/*), the phone-app API (/api/mobile/*) and the
+ * MCP server (/api/mcp, /api/mcp/photo) authenticate with a bearer token, so the
+ * cookie gate skips them (they still get the framing header).
  */
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
@@ -21,7 +21,7 @@ const SESSION_COOKIE = "ytc_session";
 const LOGIN_PATHS = ["/login"];
 /** Reachable by anyone, signed in or not. */
 const OPEN_PATHS = ["/portal-sso", "/portal-manifest.json", "/logout"];
-const BEARER_PREFIXES = ["/api/agent", "/api/mobile"];
+const BEARER_PREFIXES = ["/api/agent", "/api/mobile", "/api/mcp"];
 
 const matches = (pathname: string, list: string[]) =>
   list.some((p) => pathname === p || pathname.startsWith(p + "/"));

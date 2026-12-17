@@ -291,3 +291,35 @@ model PortalJti {
 
   @@index([usedAt])
 }
+
+/// A token for the MCP endpoint (/api/mcp), created by an admin in the
+/// dashboard (Admin → MCP tokens). Only the SHA-256 of the token is stored; the
+/// token itself is shown once. Perms use the same names as the dashboard
+/// (`view`, `enroll`); door scope uses Device.key, like a portal session.
+/// Actions are attributed to the admin who created the token.
+model McpToken {
+  id          String    @id @default(cuid())
+  name        String
+  tokenHash   String    @unique
+  /// first characters of the token, so a leaked token can be recognised
+  prefix      String
+  perms       String[]
+  allDoors    Boolean   @default(true)
+  doorKeys    String[]  @default([])
+  createdById String
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+}
+
+/// A photo uploaded through POST /api/mcp/photo, waiting for an add_person call.
+/// Lets an MCP client (the WhatsApp bot) hand over a short id instead of
+/// megabytes of base64. Deleted once used; the worker drops leftovers after a day.
+model McpPhoto {
+  id        String   @id // random hex, also the object-key suffix
+  key       String
+  tokenId   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
